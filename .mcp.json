@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "tiktok-videos": {
+      "command": "node",
+      "args": ["resources/mcps/tiktok-videos/index.js"]
+    },
+    "tiktok-top-videos-download": {
+      "command": "node",
+      "args": ["resources/mcps/tiktok-top-videos-download/index.js"]
+    },
+    "video-transcricao": {
+      "command": "node",
+      "args": ["resources/mcps/video-transcricao/index.js"]
+    }
+  }
+}

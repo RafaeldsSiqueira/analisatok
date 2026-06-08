@@ -1,0 +1,29 @@
+# Node.js dependencies
+node_modules/
+package-lock.json
+
+# Local Environment Variables and Keys
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Scraped videos and data (private/heavy files)
+resources/videos/**/*.mp4
+resources/videos/**/*.wav
+resources/videos/**/*.mp3
+resources/videos/**/_temp.wav
+
+# Logs and system files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
+
+# Local Claude/Agent skills and caches
+.claude/
+.spec/

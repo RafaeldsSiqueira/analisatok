@@ -1,0 +1,21 @@
+Crie um MCP em Node.js (JavaScript) que leia o arquivo CSV gerado anteriormente com a lista de vídeos de uma conta do TikTok. O MCP deve receber o caminho desse CSV de forma flexível, sem ficar preso a uma estrutura rígida de pastas, e a partir dele identificar a conta correspondente.
+
+Ao ler o arquivo, ordene os vídeos pela quantidade de curtidas (coluna likes), do mais curtido para o menos curtido, ignorando a quantidade de visualizações para fins de ordenação.
+
+A partir dessa ordem, baixe uma quantidade específica de vídeos informada pelo usuário, começando sempre pelos mais curtidos. Cada vídeo é identificado pela coluna shortcode do CSV (esse é o ID do vídeo no TikTok) — atenção: a URL direta do arquivo de vídeo (.mp4) NÃO está no CSV, ela precisa ser resolvida online a partir do ID do vídeo.
+
+Para resolver e baixar os vídeos, use uma estratégia pública que não exija nenhuma autenticação (sem login, cookies ou tokens). Não use endpoints que caiam em "login wall". A abordagem que funciona é consultar a página de embed público do TikTok por ID do vídeo e extrair o campo playAddr. Para isso:
+
+Faça uma requisição GET para https://www.tiktok.com/embed/v2/<id>
+Envie os headers de um navegador, incluindo referer e um User-Agent de browser para evitar bloqueios.
+Procure por "playAddr" ou "downloadAddr" no corpo do HTML (ou na tag RENDER_DATA) e decodifique as barras/escapes do link retornado.
+Faça o download do arquivo .mp4 a partir dessa URL.
+Caso ocorra algum erro de acesso ou download em qualquer vídeo, ignore-o e prossiga, baixando apenas os vídeos possíveis.
+
+Ao baixar cada vídeo, o nome do arquivo deve ser o número da sua ordem seguido de underline e o ID do vídeo (o mais curtido recebe 1, o próximo 2, e assim por diante). Armazene os vídeos baixados dentro da pasta da conta referenciada pelo CSV.
+
+Salve o MCP na pasta resources/mcps/tiktok-top-videos-download e registre-o no arquivo de configuração de MCPs na raiz do projeto.
+
+Após construir o MCP, instale as dependências do Node (execute o npm install na pasta do MCP) para que ele fique pronto para uso.
+
+Não execute e nem teste a funcionalidade — apenas implemente o MCP; eu mesmo farei os testes.
